@@ -1,14 +1,6 @@
-```lua
 -- builds the world around the players while the game runs.
 -- StreamingEnabled only sends clients what already exists on the server, it never creates land. So the server has to
 -- stay ahead of the players and build every chunk before somebody flies into it.
---
--- How it fits together:
---   1. refreshQueue looks at where players are and where they are heading, and sorts the missing chunks by distance
---   2. sendToWorkers gives the slow part (working out heights) to parallel Actors
---   3. the loop in start builds one chunk at a time, and gives the frame back whenever its time is used up
--- Terrain stays once it is built because it is cheap to keep. Props are thousands of parts, so they get removed again
--- when everyone has left. The seed always gives the same props, so nobody can tell they were ever gone.
 
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -578,4 +570,3 @@ function ChunkManager.start(): ()
 end
 
 return ChunkManager
-```
